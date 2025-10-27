@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel del Chofer - Control de Rutas GPS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="chofer_styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Panel de Usuario -->
+    <div class="user-panel">
+        <div class="user-info">
+            <span class="user-role" id="userRole"></span>
+            <span class="user-name" id="userName"></span>
+        </div>
+        <button id="logoutBtn" class="btn-logout">Cerrar Sesión</button>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>🚗 Mi Panel de Rutas</h1>
+            <div class="date-display" id="currentDate"></div>
+        </header>
+
+        <div class="main-content">
+            <!-- Ruta Asignada -->
+            <section class="card">
+                <h2>📍 Mi Ruta Asignada</h2>
+                <div id="assignedRoute" class="assigned-route">
+                    <!-- Se llenará dinámicamente -->
+                </div>
+            </section>
+
+            <!-- Horarios de Trabajo -->
+            <section class="card">
+                <h2>📅 Mis Horarios de Trabajo</h2>
+                <div id="workSchedule" class="work-schedule">
+                    <!-- Se llenará dinámicamente -->
+                </div>
+            </section>
+
+            <!-- Paradas del Día -->
+            <section class="card">
+                <h2>🛑 Paradas de Hoy</h2>
+                <div class="today-info">
+                    <span class="today-date" id="todayDate"></span>
+                    <span class="stops-count" id="stopsCount">0 paradas</span>
+                </div>
+                <div id="todayStops" class="stops-list">
+                    <!-- Se llenará dinámicamente -->
+                </div>
+            </section>
+
+            <!-- Mapa de la Ruta -->
+            <section class="card">
+                <h2>🗺️ Mapa de Mi Ruta</h2>
+                <div id="routeMap"></div>
+            </section>
+
+            <!-- Historial de Viajes -->
+            <section class="card">
+                <h2>📊 Mi Historial de Viajes</h2>
+                <div class="filters">
+                    <input type="date" id="filterDate" class="date-input">
+                    <button id="applyFilter" class="btn btn-secondary">Filtrar</button>
+                </div>
+                <div id="tripHistory" class="trip-history">
+                    <!-- Se llenará dinámicamente -->
+                </div>
+            </section>
+
+            <!-- Estado Actual -->
+            <section class="card status-card">
+                <h2>⚡ Estado Actual</h2>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <span class="status-icon">✅</span>
+                        <div class="status-info">
+                            <span class="status-label">Paradas Completadas</span>
+                            <span class="status-value" id="completedStops">0</span>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon">⏳</span>
+                        <div class="status-info">
+                            <span class="status-label">Paradas Pendientes</span>
+                            <span class="status-value" id="pendingStops">0</span>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon">📏</span>
+                        <div class="status-info">
+                            <span class="status-label">Distancia Total</span>
+                            <span class="status-value" id="totalDistance">0 km</span>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-icon">⏰</span>
+                        <div class="status-info">
+                            <span class="status-label">Tiempo en Ruta</span>
+                            <span class="status-value" id="routeTime">00:00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="auth.js"></script>
+    <script src="database.js"></script>
+    <script src="chofer_database.js"></script>
+    <script src="chofer-app.js"></script>
+</body>
+</html>

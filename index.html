@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Rutas GPS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Panel de Usuario -->
+    <div class="user-panel">
+        <div class="user-info">
+            <span class="user-role" id="userRole"></span>
+            <span class="user-name" id="userName"></span>
+        </div>
+        <button id="logoutBtn" class="btn-logout">Cerrar Sesión</button>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>🚗 Control de Rutas GPS</h1>
+            <div class="date-display" id="currentDate"></div>
+        </header>
+
+        <div class="main-content">
+            <!-- Sección de Choferes -->
+            <section class="card">
+                <h2>Gestión de Choferes</h2>
+                <form id="driverForm" class="form-grid">
+                    <input type="text" id="driverName" placeholder="Nombre del Chofer" required>
+                    <input type="text" id="vehiclePlate" placeholder="Placa del Vehículo" required>
+                    <button type="submit" class="btn btn-primary">Agregar Chofer</button>
+                </form>
+
+                <div class="drivers-list" id="driversList"></div>
+            </section>
+
+            <!-- Sección de Tracking -->
+            <section class="card">
+                <h2>Tracking en Tiempo Real</h2>
+                <div class="tracking-controls">
+                    <select id="selectDriver" class="select-driver">
+                        <option value="">Seleccionar Chofer</option>
+                    </select>
+                    <button id="startTracking" class="btn btn-success">Iniciar Tracking</button>
+                    <button id="stopTracking" class="btn btn-danger" disabled>Detener Tracking</button>
+                </div>
+
+                <div id="map"></div>
+
+                <div class="tracking-info" id="trackingInfo" style="display: none;">
+                    <div class="info-item">
+                        <span class="label">Distancia:</span>
+                        <span id="distance">0 km</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Tiempo:</span>
+                        <span id="duration">00:00:00</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Velocidad:</span>
+                        <span id="speed">0 km/h</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Registros Diarios -->
+            <section class="card">
+                <h2>Registros Diarios</h2>
+                <div class="filters">
+                    <input type="date" id="filterDate" class="date-input">
+                    <select id="filterDriver" class="select-driver">
+                        <option value="">Todos los Choferes</option>
+                    </select>
+                    <button id="applyFilter" class="btn btn-secondary">Filtrar</button>
+                </div>
+
+                <div class="records-list" id="recordsList"></div>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="auth.js"></script>
+    <script src="database.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

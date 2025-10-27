@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Control de Rutas GPS</title>
+    <link rel="stylesheet" href="login-styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo">🚗</div>
+                <h1>Control de Rutas GPS</h1>
+                <p>Inicia sesión para continuar</p>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" data-tab="login">Iniciar Sesión</button>
+                <button class="tab" data-tab="register">Registrarse</button>
+            </div>
+
+            <!-- Formulario de Login -->
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label for="loginUsername">
+                        <span class="icon">👤</span>
+                        Usuario
+                    </label>
+                    <input type="text" id="loginUsername" required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">
+                        <span class="icon">🔒</span>
+                        Contraseña
+                    </label>
+                    <input type="password" id="loginPassword" required autocomplete="current-password">
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Recordarme</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit">Iniciar Sesión</button>
+
+                <div class="alert" id="loginAlert" style="display: none;"></div>
+            </form>
+
+            <!-- Formulario de Registro -->
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="registerUsername">
+                        <span class="icon">👤</span>
+                        Usuario
+                    </label>
+                    <input type="text" id="registerUsername" required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">
+                        <span class="icon">📧</span>
+                        Email
+                    </label>
+                    <input type="email" id="registerEmail" required autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword">
+                        <span class="icon">🔒</span>
+                        Contraseña
+                    </label>
+                    <input type="password" id="registerPassword" required autocomplete="new-password">
+                </div>
+
+                <div class="form-group">
+                    <label for="registerConfirmPassword">
+                        <span class="icon">🔒</span>
+                        Confirmar Contraseña
+                    </label>
+                    <input type="password" id="registerConfirmPassword" required autocomplete="new-password">
+                </div>
+
+                <div class="form-group">
+                    <label for="registerRole">
+                        <span class="icon">🎭</span>
+                        Rol
+                    </label>
+                    <select id="registerRole" required>
+                        <option value="">Seleccionar rol</option>
+                        <option value="admin">Administrador</option>
+                        <option value="supervisor">Supervisor</option>
+                        <option value="driver">Chofer</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">Registrarse</button>
+
+                <div class="alert" id="registerAlert" style="display: none;"></div>
+            </form>
+
+            <div class="demo-info">
+                <h3>🎯 Usuarios de Prueba:</h3>
+                <div class="demo-users">
+                    <div class="demo-user">
+                        <strong>Admin:</strong> admin / admin123
+                    </div>
+                    <div class="demo-user">
+                        <strong>Supervisor:</strong> supervisor / super123
+                    </div>
+                    <div class="demo-user">
+                        <strong>Chofer:</strong> chofer / chofer123
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="login.js"></script>
+  
+</body>
+</html>
